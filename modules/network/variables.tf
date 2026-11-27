@@ -23,7 +23,7 @@ variable "helm_metallb_version" {
 
 variable "helm_calico_version" {
   type    = string
-  default = "v3.32.2"
+  default = "v3.33.1"
 }
 
 variable "helm_external_dns_version" {
