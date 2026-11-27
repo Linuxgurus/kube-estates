@@ -14,5 +14,11 @@ locals {
       tag        = var.image_tag
       pullPolicy = "IfNotPresent"
     }
+    # 128Mi (the chart default) OOMKills manager v2.12.0 on startup; it dies
+    # right after acquiring the lease. Measured 2026-11-27.
+    resources = {
+      limits   = { cpu = "500m", memory = "512Mi" }
+      requests = { cpu = "10m", memory = "64Mi" }
+    }
   }
 }
