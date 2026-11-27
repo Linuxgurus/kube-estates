@@ -20,7 +20,7 @@ variable "oidc_issuer_base" {
 variable "app_name" { default = "Pastebin" }
 
 variable "image" { default = "ghcr.io/smp46/pingvin-share-x" }
-variable "image_tag" { default = "v2.2.0" }
+variable "image_tag" { default = "v2.1.1" }
 
 variable "port" { default = 3000 }
 
