@@ -2,7 +2,7 @@ variable "namespace" { default = "media" }
 variable "name" { default = "unpackerr" }
 
 variable "image" { default = "ghcr.io/unpackerr/unpackerr" }
-variable "image_tag" { default = "v0.16.1" }
+variable "image_tag" { default = "v1.0.1" }
 
 variable "movies_pvc" { type = string }
 
