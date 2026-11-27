@@ -98,7 +98,7 @@ module "prowlarr" {
   name              = "prowlarr"
   helm_repo         = "oci://ghcr.io/m0nsterrr/helm-charts"
   chart             = "prowlarr"
-  helm_version      = "3.9.0"
+  helm_version      = "3.11.0"
   domain            = var.domain
   cert_issuer       = var.cert_issuer
   gateway_name      = var.gateway_name
@@ -143,7 +143,7 @@ module "seerr" {
   name              = "seerr"
   helm_repo         = "oci://ghcr.io/seerr-team/seerr"
   chart             = "seerr-chart"
-  helm_version      = "3.10.0"
+  helm_version      = "3.11.1"
   domain            = var.domain
   cert_issuer       = var.cert_issuer
   gateway_name      = var.gateway_name

@@ -35,10 +35,10 @@ variable "peers" {
 
 variable "helm_version" {
   type    = string
-  default = "0.3.0"
+  default = "0.4.1"
 }
 
 variable "image_tag" {
   type    = string
-  default = "v2.11.0"
+  default = "v2.12.0"
 }

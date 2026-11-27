@@ -4,7 +4,7 @@ variable "domain" { type = string }
 variable "name" { default = "qbittorrent" }
 
 variable "image" { default = "lscr.io/linuxserver/qbittorrent" }
-variable "image_tag" { default = "5.2.4_v2.0.15-ls481" }
+variable "image_tag" { default = "5.3.1_v2.1.3-ls490" }
 
 variable "web_port" { default = 8080 }
 variable "torrent_port" { default = 21010 }
