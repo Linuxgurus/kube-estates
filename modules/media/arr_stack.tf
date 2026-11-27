@@ -63,6 +63,9 @@ module "radarr" {
     podAnnotations  = local.arr_backup_annotations
     securityContext = local.arr_run_as
     affinity        = local.anchor_affinity
+    # v7 is a one-way SQLite migration, so the chart's 6.4.4 app pin is overridden
+    # deliberately, not by a chart bump. radarr.db was dumped first.
+    image = { tag = "7.0.3" }
   }
 }
 
