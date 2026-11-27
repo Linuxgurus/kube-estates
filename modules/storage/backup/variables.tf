@@ -16,5 +16,5 @@ variable "seaweedfs_container" { default = "seaweedfs" }
 variable "seaweedfs_master" { default = "seaweedfs-master:9333" }
 
 # Chart 12.2.0 ships Velero v1.18.2.
-variable "helm_version" { default = "12.2.0" }
+variable "helm_version" { default = "12.2.5" }
 variable "aws_plugin_image" { default = "velero/velero-plugin-for-aws:v1.14.0" }

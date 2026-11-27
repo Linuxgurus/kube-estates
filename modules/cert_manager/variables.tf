@@ -34,5 +34,5 @@ variable "ca_keyfile" {
 
 variable "helm_version" {
   type    = string
-  default = "v1.21.2"
+  default = "v1.21.3"
 }

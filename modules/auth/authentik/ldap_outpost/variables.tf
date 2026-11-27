@@ -73,7 +73,7 @@ variable "image" { default = "ghcr.io/goauthentik/ldap" }
 
 variable "image_tag" {
   type        = string
-  default     = "2026.8.2"
+  default     = "2026.8.7"
   description = "Must match the authentik server version."
 }
 

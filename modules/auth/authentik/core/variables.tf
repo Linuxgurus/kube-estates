@@ -1,7 +1,7 @@
 variable "namespace" { type = string }
 variable "name" { default = "authentik" }
 
-variable "helm_version" { default = "2026.8.2" }
+variable "helm_version" { default = "2026.8.7" }
 
 variable "pod_cidr" { type = string }
 
