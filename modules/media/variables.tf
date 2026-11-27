@@ -11,7 +11,7 @@ variable "gateway_name" { default = "media-private" }
 
 # Must match modules/network's helm_ngf_version.
 variable "helm_ngf_version" {
-  default     = "2.7.1"
+  default     = "2.9.1"
   description = "nginx-gateway-fabric chart version for this stack's gateway (ngf in namespace media)."
 }
 

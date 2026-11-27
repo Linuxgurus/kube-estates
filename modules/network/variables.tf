@@ -28,11 +28,11 @@ variable "helm_calico_version" {
 
 variable "helm_external_dns_version" {
   type    = string
-  default = "1.22.0"
+  default = "1.24.0"
 }
 
 # Source of truth: gates the CRDs, so ngf-public and ngf-private must match it.
 variable "helm_ngf_version" {
-  default     = "2.8.0"
+  default     = "2.9.1"
   description = "nginx-gateway-fabric chart version; feeds the chart, the CRD kustomize refs and their triggers_replace."
 }
