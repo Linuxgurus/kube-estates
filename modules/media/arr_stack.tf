@@ -59,7 +59,8 @@ module "radarr" {
   helm_values = {
     volumes         = local.media_volume
     volumeMounts    = local.media_mount
-    config          = local.arr_config
+    # The live claim is 10Gi; the shared 1Gi default makes helm try to shrink it.
+    config          = { persistence = { size = "10Gi" } }
     podAnnotations  = local.arr_backup_annotations
     securityContext = local.arr_run_as
     affinity        = local.anchor_affinity
