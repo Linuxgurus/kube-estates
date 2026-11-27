@@ -5,7 +5,7 @@ variable "cert_issuer" { type = string }
 variable "domain" { type = string }
 variable "grafana_name" { default = "grafana" }
 
-variable "helm_version" { default = "91.4.1" }
+variable "helm_version" { default = "94.1.0" }
 
 variable "admin_group" {
   type    = string
