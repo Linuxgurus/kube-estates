@@ -81,13 +81,13 @@ variable "chart" { default = "forgejo" }
 
 variable "chart_version" {
   type        = string
-  default     = "17.2.0"
+  default     = "17.3.3"
   description = "Forgejo chart version; its appVersion is the Forgejo release it ships."
 }
 
 variable "image_registry" { default = "code.forgejo.org" }
 variable "image_repository" { default = "forgejo/forgejo" }
-variable "image_tag" { default = "16.0.5" }
+variable "image_tag" { default = "17.0.2" }
 
 # The advertised/public SSH endpoint: the DNS name and the MetalLB VIP port.
 variable "ssh_port" { default = 22 }
