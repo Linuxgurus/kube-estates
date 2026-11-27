@@ -14,7 +14,7 @@ variable "auth_gateway_namespace" { default = "kube-network" }
 variable "helm_version" { default = "0.13.4" }
 
 # Server and machine-learning move together: they are the same Immich release.
-variable "image_tag" { default = "v3.3.3" }
+variable "image_tag" { default = "v3.4.2" }
 
 variable "storage_class" { default = "longhorn" }
 

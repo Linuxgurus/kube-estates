@@ -9,7 +9,7 @@ variable "gateway_name" { default = "private" }
 variable "gateway_namespace" { default = "kube-network" }
 
 variable "image" { default = "vaultwarden/server" }
-variable "image_tag" { default = "1.37.3" }
+variable "image_tag" { default = "1.37.5" }
 
 variable "port" { default = 80 }
 

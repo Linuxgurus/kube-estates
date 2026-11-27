@@ -23,7 +23,7 @@ variable "chart_registry" {
 }
 
 
-variable "image_tag" { default = "8.2.0" }
+variable "image_tag" { default = "8.2.4" }
 
 variable "desktop_client_id" {
   default     = "xdXOt13JKxym1B1QcEncf2XDkLAexMBFwiT9j6EfhhHFJhs2KM9jbjTmf8JBXE69"
