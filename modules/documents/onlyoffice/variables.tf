@@ -10,7 +10,7 @@ variable "gateway_name" { default = "private" }
 variable "gateway_namespace" { default = "kube-network" }
 
 variable "image" { default = "onlyoffice/documentserver" }
-variable "image_tag" { default = "9.2" }
+variable "image_tag" { default = "10.0.0" }
 
 variable "port" { default = 80 }
 
