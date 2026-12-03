@@ -5,4 +5,6 @@ module "backup" {
   target    = each.key
   namespace = var.namespace
   selector  = each.value
+
+  default_volumes_to_fs_backup = true
 }
