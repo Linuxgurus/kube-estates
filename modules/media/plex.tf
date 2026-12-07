@@ -26,9 +26,10 @@ module "plex" {
     }
     # No i915 request: the image ships no VA-API driver, so hardware transcoding only stalls the stream.
     pms = { configStorage = "30Gi" }
-    # Pinned, not `latest`: 1.43.5 carries three (Security) fixes and went public 2026-10-20. A
-    # moving tag hides which version is deployed, and only repulls when the pod happens to restart.
-    image = { tag = "1.43.5.11079-b3b13e506", pullPolicy = "Always" }
+    # Pinned, not `latest`: 1.43.6 fixes AAC audio-profile detection (affected items get
+    # re-analysed) plus scheduled scans and file watching; public 2026-12-01. A moving tag hides
+    # which version is deployed, and only repulls when the pod happens to restart.
+    image = { tag = "1.43.6.11212-fa660d0cd", pullPolicy = "Always" }
 
     # Anchor label for co-location: the other library consumers use podAffinity to
     # follow this pod's node so they all share one node-local SeaweedFS read cache.
