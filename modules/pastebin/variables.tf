@@ -20,7 +20,6 @@ variable "oidc_issuer_base" {
 variable "app_name" { default = "Pastebin" }
 
 variable "image" { default = "ghcr.io/smp46/pingvin-share-x" }
-# The digest the pod actually runs (arm64 child) is sha256:7b3a70a6f016…, which is NOT the index
 variable "image_tag" { default = "v2.2.1" }
 
 variable "port" { default = 3000 }
