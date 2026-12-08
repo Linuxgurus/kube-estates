@@ -51,6 +51,7 @@ locals {
               image = { tag = var.image_tag }
               env = {
                 IMMICH_MEDIA_LOCATION = "/data"
+                IMMICH_HOST           = "0.0.0.0"
                 DB_HOSTNAME           = module.postgres.host
                 DB_USERNAME           = module.postgres.user
                 DB_DATABASE_NAME      = module.postgres.database
