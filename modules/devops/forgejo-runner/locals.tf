@@ -22,6 +22,28 @@ locals {
     resources = var.resources
     dind      = { resources = var.dind_resources }
 
+    # Cap the DinD daemon's data directory. Chart 0.7.5 mounts NO volume at /var/lib/docker,
+    # so dind images and build cache land in the container layer on the NODE ROOT fs, uncapped
+    # -- one replica was found holding 370 GiB there, 350 GiB of it dangling build cache (see
+    # k8sn5-disk-growth-forgejo-dind-build-cache). The chart already appends `.volumeMounts`
+    # into the dind container and `.volumes` into the pod, so this bounds the live cache TODAY
+    # without a chart change: at the cap the kubelet EVICTS the pod (emergency stop) instead of
+    # letting one replica fill the node.
+    #
+    # SWITCH WHEN stet/forgejo-runner#1 IS VENDORED: that PR ships this volume natively (plus a
+    # scheduled `docker builder prune -af` sidecar). Then DELETE the volumes/volumeMounts pair
+    # below -- it would collide with the chart's own `dind-data` volume -- and set instead:
+    #   dindDataDir = { sizeLimit = var.dind_data_size_limit }
+    #   dindPrune   = { enabled = true }
+    volumes = [{
+      name     = "dind-data"
+      emptyDir = { sizeLimit = var.dind_data_size_limit }
+    }]
+    volumeMounts = [{
+      name      = "dind-data"
+      mountPath = "/var/lib/docker"
+    }]
+
     # k8smaster carries no control-plane label or taint, so the controller node is excluded by
     # hostname -- same device as modules/media/plex.tf. Untrusted code stays off the node that
     # hosts the API server, etcd and most of the cluster.

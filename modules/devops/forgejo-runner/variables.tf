@@ -110,3 +110,9 @@ variable "dind_resources" {
 # Nodes the runner must never land on. k8smaster has no control-plane label or taint, so it is
 # named by hostname: untrusted repo code stays off the node running the API server and etcd.
 variable "excluded_nodes" { default = ["k8smaster"] }
+
+# Cap on the dind sidecar's docker data dir (images + build cache), mounted as an emptyDir
+# over /var/lib/docker. At the cap the kubelet evicts the pod rather than letting one replica
+# fill the node root fs. 50Gi comfortably holds the job image plus a build's layers; the next
+# step (chart-side scheduled prune, stet/forgejo-runner#1) keeps it from ever reaching the cap.
+variable "dind_data_size_limit" { default = "50Gi" }
