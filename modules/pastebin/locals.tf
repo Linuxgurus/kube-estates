@@ -30,6 +30,11 @@ locals {
       allowUnauthenticatedShares = "false"
     }
 
+    share = {
+      # Pingvin's default is 1 GB; a share may be as large as the data PVC allows.
+      maxSize = var.max_share_size
+    }
+
     oauth = {
       "oidc-enabled"       = "true"
       "oidc-discoveryUri"  = local.oidc_issuer
