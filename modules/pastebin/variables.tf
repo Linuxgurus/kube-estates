@@ -28,3 +28,6 @@ variable "storage_class" { default = "longhorn" }
 
 # The SQLite database and every uploaded file, so it grows with the shares.
 variable "data_size" { default = "50Gi" }
+
+# Maximum total size of one share, in bytes. Pingvin defaults to 1 GB.
+variable "max_share_size" { default = "5000000000" }
