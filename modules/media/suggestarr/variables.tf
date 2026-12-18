@@ -4,7 +4,7 @@ variable "domain" { type = string }
 variable "name" { default = "suggestarr" }
 
 variable "image" { default = "ghcr.io/giuseppe99barchetta/suggestarr" }
-variable "image_tag" { default = "v3.5.0" }
+variable "image_tag" { default = "v3.7.0" }
 
 variable "web_port" { default = 5000 }
 
