@@ -18,3 +18,7 @@ variable "seaweedfs_master" { default = "seaweedfs-master:9333" }
 # Chart 12.2.0 ships Velero v1.18.2.
 variable "helm_version" { default = "12.2.5" }
 variable "aws_plugin_image" { default = "velero/velero-plugin-for-aws:v1.14.0" }
+
+# Terraform state lives in kube-system Secrets, which no Velero schedule includes (estate#5).
+variable "tfstate_backup_enabled" { default = true }
+variable "tfstate_backup_prefix" { default = "tfstate" }
