@@ -25,7 +25,7 @@ variable "admin_peer_auth" {
 
 variable "image_tag" {
   type    = string
-  default = "4.49-ga9ba38385"
+  default = "4.59-gc68b34da2"
 }
 
 # Temporary pins so the auth-bearing pair can move ahead of the storage core.
