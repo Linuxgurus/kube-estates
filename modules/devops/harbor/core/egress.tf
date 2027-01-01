@@ -5,6 +5,10 @@ module "egress" {
   namespace    = var.namespace
   name         = "harbor-egress"
   pod_selector = { "app.kubernetes.io/name" = "harbor" }
+
+  # Harbor core/registry need outbound HTTPS to pull from remote registries: the proxy-cache
+  # upstream (mirror.gcr.io / Docker Hub / GHCR) and vulnerability DB downloads.
+  allow_internet = true
 }
 
 module "egress_trivy" {
