@@ -11,10 +11,10 @@ variable "library_pvc" { type = string }
 variable "auth_gateway_name" { default = "private" }
 variable "auth_gateway_namespace" { default = "kube-network" }
 
-variable "helm_version" { default = "0.13.4" }
+variable "helm_version" { default = "0.14.0" }
 
 # Server and machine-learning move together: they are the same Immich release.
-variable "image_tag" { default = "v3.4.2" }
+variable "image_tag" { default = "v4.0.1" }
 
 variable "storage_class" { default = "longhorn" }
 
@@ -24,7 +24,7 @@ variable "postgres_image" { default = "ghcr.io/immich-app/postgres" }
 
 # VectorChord is not optional: the server refuses to boot without a supported version.
 # vchord 1.x needs `ALTER EXTENSION vchord UPDATE` + REINDEX once this image is live.
-variable "postgres_image_tag" { default = "17-vectorchord1.1.1-pgvector0.8.5" }
+variable "postgres_image_tag" { default = "17-vectorchord1.5.0-pgvector0.8.7" }
 variable "postgres_size" { default = "20Gi" }
 
 variable "metrics_enabled" { default = true }

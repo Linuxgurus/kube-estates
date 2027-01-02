@@ -49,7 +49,7 @@ module "radarr" {
   name              = "radarr"
   helm_repo         = "oci://ghcr.io/m0nsterrr/helm-charts"
   chart             = "radarr"
-  helm_version      = "3.6.4"
+  helm_version      = "4.1.0"
   domain            = var.domain
   cert_issuer       = var.cert_issuer
   gateway_name      = var.gateway_name
@@ -57,16 +57,16 @@ module "radarr" {
   auth_outpost      = local.auth_outpost
 
   helm_values = {
-    volumes         = local.media_volume
-    volumeMounts    = local.media_mount
+    volumes      = local.media_volume
+    volumeMounts = local.media_mount
     # The live claim is 10Gi; the shared 1Gi default makes helm try to shrink it.
     config          = { persistence = { size = "10Gi" } }
     podAnnotations  = local.arr_backup_annotations
     securityContext = local.arr_run_as
     affinity        = local.anchor_affinity
-    # v7 is a one-way SQLite migration, so the chart's 6.4.4 app pin is overridden
+    # v7 is a one-way SQLite migration, so the chart's older app pin is overridden
     # deliberately, not by a chart bump. radarr.db was dumped first.
-    image = { tag = "7.0.3" }
+    image = { tag = "7.2.0.11156" }
   }
 }
 
@@ -77,7 +77,7 @@ module "sonarr" {
   name              = "sonarr"
   helm_repo         = "oci://ghcr.io/m0nsterrr/helm-charts"
   chart             = "sonarr"
-  helm_version      = "2.3.0"
+  helm_version      = "2.4.0"
   domain            = var.domain
   cert_issuer       = var.cert_issuer
   gateway_name      = var.gateway_name
@@ -85,7 +85,8 @@ module "sonarr" {
   auth_outpost      = local.auth_outpost
 
   helm_values = {
-    image           = { tag = "4", pullPolicy = "Always" }
+    # Sonarr 5 is a one-way SQLite migration; pin it instead of floating on :4.
+    image           = { tag = "5.0.0.3250", pullPolicy = "IfNotPresent" }
     volumes         = local.media_volume
     volumeMounts    = local.media_mount
     config          = local.arr_config
@@ -102,7 +103,7 @@ module "prowlarr" {
   name              = "prowlarr"
   helm_repo         = "oci://ghcr.io/m0nsterrr/helm-charts"
   chart             = "prowlarr"
-  helm_version      = "3.11.0"
+  helm_version      = "4.1.1"
   domain            = var.domain
   cert_issuer       = var.cert_issuer
   gateway_name      = var.gateway_name
@@ -122,7 +123,7 @@ module "bazarr" {
   name              = "bazarr"
   helm_repo         = "oci://ghcr.io/m0nsterrr/helm-charts"
   chart             = "bazarr"
-  helm_version      = "2.4.0"
+  helm_version      = "2.5.1"
   domain            = var.domain
   cert_issuer       = var.cert_issuer
   gateway_name      = var.gateway_name
